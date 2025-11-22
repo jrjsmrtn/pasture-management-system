@@ -14,6 +14,8 @@ from features.steps.common import PRIORITY_MAP, STATUS_MAP
 @given("the following issues exist:")
 def step_create_multiple_issues(context):
     """Create multiple issues for testing the issue list."""
+    import time
+
     # Get tracker_dir from context or use default
     tracker_dir = getattr(context, "tracker_dir", "tracker")
 
@@ -24,8 +26,8 @@ def step_create_multiple_issues(context):
         priority = row.get("priority", "bug")
         assignedto = row.get("assignedto", "")
 
-        # Build command args
-        cmd_args = ["roundup-admin", "-i", tracker_dir, "create", "issue"]
+        # Build command args - use uv run for consistency with CI
+        cmd_args = ["uv", "run", "roundup-admin", "-i", tracker_dir, "create", "issue"]
         cmd_args.append(f"title={title}")
 
         # Map priority label to ID
@@ -50,16 +52,32 @@ def step_create_multiple_issues(context):
     # Store the created issue IDs for potential cleanup
     context.test_issue_ids = created_issue_ids
 
+    # Fix Roundup caching issue: Stop and restart server to flush cache
+    # This ensures issues created via CLI are visible in web UI
+    subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
+    time.sleep(2)
+
+    # Restart server if this is a web-ui scenario
+    if hasattr(context, "page") and context.page is not None:
+        subprocess.Popen(
+            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        time.sleep(3)
+
 
 @given('an issue exists with title "{title}"')
 @given('an issue exists with title "{title}" and status "{status}"')
 def step_create_single_issue(context, title, status=None):
     """Create a single issue for testing, optionally with specific status."""
+    import time
+
     # Get tracker_dir from context or use default
     tracker_dir = getattr(context, "tracker_dir", "tracker")
 
-    # Build command args
-    cmd_args = ["roundup-admin", "-i", tracker_dir, "create", "issue"]
+    # Build command args - use uv run for consistency with CI
+    cmd_args = ["uv", "run", "roundup-admin", "-i", tracker_dir, "create", "issue"]
     cmd_args.append(f"title={title}")
 
     # Always set priority (required field) - default to "bug" (3)
@@ -78,6 +96,20 @@ def step_create_single_issue(context, title, status=None):
 
     issue_id = result.stdout.strip()
     context.created_issue_id = f"issue{issue_id}"
+
+    # Fix Roundup caching issue: Stop and restart server to flush cache
+    # This ensures issues created via CLI are visible in web UI
+    subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
+    time.sleep(2)
+
+    # Restart server if this is a web-ui scenario
+    if hasattr(context, "page") and context.page is not None:
+        subprocess.Popen(
+            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        time.sleep(3)
     context.current_issue_id = f"issue{issue_id}"
     context.current_issue_title = title
     context.current_issue_status = status or "new"
