@@ -424,8 +424,13 @@ def step_patch_api_endpoint(context, endpoint):
     # Build full URL
     full_url = f"{context.tracker_url}{endpoint}"
 
-    # Get auth from context
-    auth = (context.api_username, context.api_password)
+    # Get auth from context (set by "I have a valid API token" step)
+    # Fall back to default admin credentials if not set
+    if hasattr(context, "api_auth"):
+        auth = context.api_auth
+    else:
+        auth = ("admin", "admin")
+
     headers = {"Content-Type": "application/json"}
 
     # Send PATCH request
