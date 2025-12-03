@@ -25,9 +25,11 @@ STATUS_MAP = {
 # Change status mapping (label -> Roundup ID)
 # ITIL-inspired change workflow
 CHANGESTATUS_MAP = {
-    "planning": "1",
+    "proposed": "1",
     "approved": "2",
-    "implementing": "3",
-    "completed": "4",
-    "cancelled": "5",
+    "scheduled": "3",
+    "implementing": "4",
+    "implemented": "5",
+    "closed": "6",
+    "cancelled": "7",
 }
