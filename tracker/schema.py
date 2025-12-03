@@ -154,6 +154,17 @@ change = IssueClass(
     status=Link("changestatus"),  # Change workflow status
     related_issues=Multilink("issue"),  # Issues this change addresses
     target_cis=Multilink("ci"),  # CIs affected by this change
+    # Scheduling fields
+    scheduled_start=Date(),  # Planned start time
+    scheduled_end=Date(),  # Planned end time
+    # Implementation tracking fields
+    actual_start=Date(),  # Actual start time
+    actual_end=Date(),  # Actual end time
+    implementation_notes=String(indexme="yes"),  # Implementation notes - searchable
+    deviation_notes=String(indexme="yes"),  # Deviations from plan - searchable
+    rollback_reason=String(indexme="yes"),  # Rollback reason if cancelled - searchable
+    rollback_notes=String(indexme="yes"),  # Rollback details - searchable
+    implementation_outcome=String(),  # Success/Failure/Partial outcome
 )
 change.setlabelprop("title")
 change.setorderprop("id")
