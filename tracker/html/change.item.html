@@ -205,7 +205,7 @@
 <div tal:condition="python:context.id and context.is_view_ok()" style="margin: 20px 0; padding: 10px; background-color: #f5f5f5; border: 1px solid #ddd;">
  <strong i18n:translate="">Workflow Actions:</strong>
 
- <!-- Approve button: shown when status is "planning" -->
+ <!-- Start Assessment button: shown when status is "proposed" (1) -->
  <form tal:condition="python:context.status.id == '1'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
@@ -213,14 +213,14 @@
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
-  <input type="submit" value="Approve" i18n:attributes="value">
+  <input type="submit" value="Start Assessment" i18n:attributes="value">
  </form>
 
- <!-- Cancel button: shown when status is "planning" -->
+ <!-- Reject button: shown when status is "proposed" (1) -->
  <form tal:condition="python:context.status.id == '1'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
-  <input type="hidden" name="status" value="5">
+  <input type="hidden" name="status" value="7">
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
@@ -228,7 +228,7 @@
          onclick="return confirm('Are you sure you want to reject this change?');">
  </form>
 
- <!-- Start Implementation button: shown when status is "approved" -->
+ <!-- Approve button: shown when status is "approved" (2) - awaiting scheduling -->
  <form tal:condition="python:context.status.id == '2'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
@@ -236,14 +236,14 @@
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
-  <input type="submit" value="Start Implementation" i18n:attributes="value">
+  <input type="submit" value="Schedule" i18n:attributes="value">
  </form>
 
- <!-- Cancel button: shown when status is "approved" -->
+ <!-- Cancel button: shown when status is "approved" (2) -->
  <form tal:condition="python:context.status.id == '2'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
-  <input type="hidden" name="status" value="5">
+  <input type="hidden" name="status" value="7">
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
@@ -251,7 +251,7 @@
          onclick="return confirm('Are you sure you want to cancel this change?');">
  </form>
 
- <!-- Mark Complete button: shown when status is "implementing" -->
+ <!-- Start Implementation button: shown when status is "scheduled" (3) -->
  <form tal:condition="python:context.status.id == '3'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
@@ -259,14 +259,37 @@
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
-  <input type="submit" value="Mark Complete" i18n:attributes="value">
+  <input type="submit" value="Start Implementation" i18n:attributes="value">
  </form>
 
- <!-- Rollback button: shown when status is "implementing" -->
+ <!-- Cancel button: shown when status is "scheduled" (3) -->
  <form tal:condition="python:context.status.id == '3'"
        method="POST" style="display:inline; margin-left: 10px;"
        tal:attributes="action context/designator">
+  <input type="hidden" name="status" value="7">
+  <input type="hidden" name="@action" value="edit">
+  <input type="hidden" name="@template" value="item">
+  <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
+  <input type="submit" value="Cancel" i18n:attributes="value"
+         onclick="return confirm('Are you sure you want to cancel this change?');">
+ </form>
+
+ <!-- Mark Complete button: shown when status is "implementing" (4) -->
+ <form tal:condition="python:context.status.id == '4'"
+       method="POST" style="display:inline; margin-left: 10px;"
+       tal:attributes="action context/designator">
   <input type="hidden" name="status" value="5">
+  <input type="hidden" name="@action" value="edit">
+  <input type="hidden" name="@template" value="item">
+  <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
+  <input type="submit" value="Mark Complete" i18n:attributes="value">
+ </form>
+
+ <!-- Rollback button: shown when status is "implementing" (4) -->
+ <form tal:condition="python:context.status.id == '4'"
+       method="POST" style="display:inline; margin-left: 10px;"
+       tal:attributes="action context/designator">
+  <input type="hidden" name="status" value="7">
   <input type="hidden" name="@action" value="edit">
   <input type="hidden" name="@template" value="item">
   <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
@@ -274,8 +297,19 @@
          onclick="return confirm('Are you sure you want to rollback this change?');">
  </form>
 
- <!-- No actions for completed or cancelled -->
- <span tal:condition="python:context.status.id in ['4', '5']" i18n:translate="">
+ <!-- Close button: shown when status is "implemented" (5) -->
+ <form tal:condition="python:context.status.id == '5'"
+       method="POST" style="display:inline; margin-left: 10px;"
+       tal:attributes="action context/designator">
+  <input type="hidden" name="status" value="6">
+  <input type="hidden" name="@action" value="edit">
+  <input type="hidden" name="@template" value="item">
+  <input name="@csrf" type="hidden" tal:attributes="value python:utils.anti_csrf_nonce()">
+  <input type="submit" value="Close" i18n:attributes="value">
+ </form>
+
+ <!-- No actions for closed or cancelled -->
+ <span tal:condition="python:context.status.id in ['6', '7']" i18n:translate="">
   No workflow actions available (change is in terminal state)
  </span>
 </div>
