@@ -60,7 +60,7 @@ Feature: Change Implementation Tracking
 
   @story-5 @web-ui
   Scenario: View actual vs scheduled times
-    Given a change exists with title "Firmware update" and status "completed"
+    Given a change exists with title "Firmware update" and status "implemented"
     And the change was scheduled for "2025-11-18 02:00" to "2025-11-18 03:00"
     And the change actual times were "2025-11-18 02:05" to "2025-11-18 03:15"
     When I view the change details
@@ -90,14 +90,14 @@ Feature: Change Implementation Tracking
   @story-5 @cli
   Scenario: Complete implementation via CLI
     Given a change exists with ID "1" and status "implementing"
-    When I run "roundup-admin -i tracker set change1 status=completed actual_end='2025-11-20.04:00:00' implementation_notes='Successfully completed'"
+    When I run "roundup-admin -i tracker set change1 status=implemented actual_end='2025-11-20.04:00:00' implementation_notes='Successfully completed'"
     Then the command should succeed
-    And change "1" should have status "completed"
+    And change "1" should have status "implemented"
     And change "1" should have implementation notes
 
   @story-5 @cli
   Scenario: View implementation details via CLI
-    Given a change exists with ID "1" and status "completed"
+    Given a change exists with ID "1" and status "implemented"
     And the change has implementation notes "Database upgraded successfully"
     When I run "roundup-admin -i tracker get change1 implementation_notes actual_start actual_end"
     Then the command should succeed
@@ -131,7 +131,7 @@ Feature: Change Implementation Tracking
       }
       """
     Then the response status should be 200
-    And the change should have status "completed"
+    And the change should have status "implemented"
     And the change should have implementation notes
 
   @story-5 @api
@@ -151,7 +151,7 @@ Feature: Change Implementation Tracking
 
   @story-5 @api
   Scenario: Get implementation details via API
-    Given a change exists with ID "1" and status "completed"
+    Given a change exists with ID "1" and status "implemented"
     And the change has implementation notes "System upgrade successful"
     When I GET "/api/change1"
     Then the response status should be 200

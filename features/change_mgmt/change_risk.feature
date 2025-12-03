@@ -12,7 +12,7 @@ Feature: Change Risk Assessment
 
   @story-3 @web-ui @smoke
   Scenario: Add risk assessment to change
-    Given a change exists with title "Upgrade PostgreSQL" and status "planning"
+    Given a change exists with title "Upgrade PostgreSQL" and status "proposed"
     When I view the change details
     And I fill in the risk assessment:
       | Field      | Value                                              |
@@ -25,7 +25,7 @@ Feature: Change Risk Assessment
 
   @story-3 @web-ui
   Scenario: Update risk assessment
-    Given a change exists with title "Network reconfiguration" and status "planning"
+    Given a change exists with title "Network reconfiguration" and status "proposed"
     And the change has risk assessment "Low risk - simple configuration change"
     When I view the change details
     And I update the risk field to "Medium risk - requires service restart"
@@ -35,7 +35,7 @@ Feature: Change Risk Assessment
 
   @story-3 @web-ui
   Scenario: View risk assessment on change details
-    Given a change exists with title "Kernel upgrade" and status "planning"
+    Given a change exists with title "Kernel upgrade" and status "proposed"
     And the change has impact "System reboot required"
     And the change has risk "Boot failure possible if upgrade fails"
     When I view the change details

@@ -12,7 +12,7 @@ Feature: Change Approval Workflow
 
   @story-1 @web-ui @smoke
   Scenario: Approve change request through workflow stages
-    Given a change exists with title "Upgrade PostgreSQL" and status "planning"
+    Given a change exists with title "Upgrade PostgreSQL" and status "proposed"
     When I view the change details
     And I click "Start Assessment"
     Then the change status should be "approved"
@@ -24,7 +24,7 @@ Feature: Change Approval Workflow
 
   @story-1 @web-ui @validation
   Scenario: Cannot skip assessment stage
-    Given a change exists with title "Network reconfiguration" and status "planning"
+    Given a change exists with title "Network reconfiguration" and status "proposed"
     When I view the change details
     Then I should not see "Approve" button
     And I should only see "Start Assessment" button
@@ -42,7 +42,7 @@ Feature: Change Approval Workflow
 
   @story-1 @web-ui
   Scenario: Complete change workflow from planning to completed
-    Given a change exists with title "Database backup schedule" and status "planning"
+    Given a change exists with title "Database backup schedule" and status "proposed"
     When I view the change details
     And I click "Approve"
     Then the change status should be "approved"
@@ -83,12 +83,12 @@ Feature: Change Approval Workflow
       }
       """
     Then the response status should be 200
-    And change "1" should have status "completed"
+    And change "1" should have status "implemented"
     And the change should have a message containing "Database upgraded successfully"
 
   @story-1 @api
   Scenario: Cannot skip workflow stages via API
-    Given a change exists with ID "1" and status "planning"
+    Given a change exists with ID "1" and status "proposed"
     When I PATCH "/api/change1" with JSON:
       """
       {
@@ -97,11 +97,11 @@ Feature: Change Approval Workflow
       """
     Then the response status should be 400
     And the response should contain "Invalid status transition"
-    And change "1" should have status "planning"
+    And change "1" should have status "proposed"
 
   @story-1 @api
   Scenario: View change status history via API
-    Given a change exists with ID "1" and status "completed"
+    Given a change exists with ID "1" and status "implemented"
     And the change has gone through workflow stages
     When I GET "/api/change1"
     Then the response status should be 200
