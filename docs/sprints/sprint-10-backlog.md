@@ -15,10 +15,11 @@
 **Key Achievements**:
 
 - ✅ Story 1 complete - Test infrastructure stable (8/8 points)
-- 🔄 Story 2 in progress - Schema fields + API auth (5/13 points)
+- 🔄 Story 2 in progress - Schema fields + API auth + workflow buttons (5/13 points)
 - Test improvement: 10→12 passing scenarios (+20%)
 - Infrastructure: 0 undefined steps, stable test framework
-- 5 commits: Schema alignment, step definitions, API fixes
+- Workflow buttons: 7-status ITIL schema fully mapped
+- 6 commits: Schema alignment, step definitions, API fixes, workflow UI
 
 ## Current State Analysis
 
@@ -111,6 +112,7 @@ ______________________________________________________________________
 - ✅ Add 9 schema fields (scheduled_start/end, actual_start/end, implementation_notes, deviation_notes, rollback_reason/notes, implementation_outcome)
 - ✅ Fix API authentication context for PATCH operations
 - ✅ Schema fields indexed for full-text search
+- ✅ Update Web UI workflow buttons for 7-status ITIL schema (all transitions mapped)
 
 **Remaining Features**:
 
@@ -123,18 +125,18 @@ ______________________________________________________________________
 
 **Remaining Tasks**:
 
-- [ ] Implement Web UI workflow buttons (Start Assessment, Approve, Reject, Start Implementation, Mark Complete, Rollback)
+- [ ] Fix Web UI page navigation issues (tests show home page instead of change details)
 - [ ] Implement Web UI scheduling forms (scheduled_date input fields)
 - [ ] Implement Web UI risk assessment forms (risk textarea fields)
 - [ ] Fix CLI command syntax (roundup-admin set commands failing on multi-word values)
 - [ ] Implement workflow detectors (auto-transition logic)
-- [ ] Create HTML templates for change detail pages
 - [ ] Add workflow state validation
 
 **Commits**:
 
 - `cc3041c` - Add scheduling and implementation fields to change schema
 - `2d4da97` - Fix API authentication context
+- `7870b83` - Update workflow buttons for 7-status ITIL schema
 
 **Points Earned**: 5/13 (38%)
 
