@@ -14,13 +14,34 @@ from features.steps.common import PRIORITY_MAP
 
 @given("the Roundup REST API is accessible")
 def step_api_accessible(context):
-    """Verify the Roundup REST API is accessible."""
+    """Verify the Roundup REST API is accessible and start server if needed."""
+    import subprocess
+    import time
+
     # Get the API URL from context.tracker_url (configured in environment.py)
     tracker_url = context.tracker_url
     api_url = f"{tracker_url.rstrip('/')}/rest/data"
     context.api_url = api_url
 
-    # Simple connectivity test
+    # Check if server is running
+    try:
+        response = requests.get(tracker_url, timeout=2)
+        server_running = response.status_code == 200
+    except requests.RequestException:
+        server_running = False
+
+    if not server_running:
+        # Start the server
+        tracker_dir = getattr(context, "tracker_dir", "tracker")
+        subprocess.Popen(
+            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        # Wait for server to start
+        time.sleep(3)
+
+    # Verify API is accessible
     try:
         response = requests.get(f"{api_url}/issue", auth=HTTPBasicAuth("admin", "admin"), timeout=5)
         assert response.status_code in [

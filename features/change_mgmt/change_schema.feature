@@ -45,5 +45,7 @@ Feature: Change Request Schema
     And the response should contain changestatus "proposed"
     And the response should contain changestatus "approved"
     And the response should contain changestatus "scheduled"
+    And the response should contain changestatus "implementing"
     And the response should contain changestatus "implemented"
     And the response should contain changestatus "closed"
+    And the response should contain changestatus "cancelled"

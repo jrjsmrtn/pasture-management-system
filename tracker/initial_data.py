@@ -31,11 +31,13 @@ changecat.create(name="network", order="4")
 
 # Change Management - ITIL workflow statuses
 changestat = db.getclass("changestatus")
-changestat.create(name="planning", order="1")  # Change request being planned
-changestat.create(name="approved", order="2")  # Change approved for implementation
-changestat.create(name="implementing", order="3")  # Change implementation in progress
-changestat.create(name="completed", order="4")  # Change successfully completed
-changestat.create(name="cancelled", order="5")  # Change cancelled/rejected
+changestat.create(name="proposed", order="1")  # Change request proposed
+changestat.create(name="approved", order="2")  # Change approved for scheduling
+changestat.create(name="scheduled", order="3")  # Change scheduled for implementation
+changestat.create(name="implementing", order="4")  # Change implementation in progress
+changestat.create(name="implemented", order="5")  # Change successfully implemented
+changestat.create(name="closed", order="6")  # Change verified and closed
+changestat.create(name="cancelled", order="7")  # Change cancelled or rolled back
 
 # CMDB - CI Types
 citype_class = db.getclass("citype")
