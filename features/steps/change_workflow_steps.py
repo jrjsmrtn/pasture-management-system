@@ -74,7 +74,10 @@ def step_create_change_with_id_and_status(context, change_id, status):
 def step_view_change_details(context):
     """Navigate to change details page."""
     change_id = context.created_change_id
-    context.page.goto(f"{context.tracker_url}/change{change_id}")
+    # Remove trailing slash from tracker_url to avoid double slash in URL
+    tracker_url = context.tracker_url.rstrip("/")
+    url = f"{tracker_url}/change{change_id}"
+    context.page.goto(url)
     context.page.wait_for_load_state("networkidle")
 
 
