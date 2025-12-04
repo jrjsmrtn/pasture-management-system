@@ -9,18 +9,20 @@
 ## Sprint Progress
 
 **Status**: 🔄 IN PROGRESS
-**Completed Points**: 13/26 (50%)
-**Days Elapsed**: 1.5
+**Completed Points**: 15/26 (58%)
+**Days Elapsed**: 2.0
 
 **Key Achievements**:
 
 - ✅ Story 1 complete - Test infrastructure stable (8/8 points)
-- 🔄 Story 2 in progress - Schema + workflow + navigation fix (5/13 points)
+- 🔄 Story 2 in progress - Feature implementation advancing (7/13 points, 54%)
 - **Navigation blocker RESOLVED** - Critical bug fix unlocked +4 scenarios
-- Test improvement: 10→16 passing scenarios (+60%!)
+- Test improvement: 10→22 passing scenarios (+120%!)
 - Infrastructure: 0 undefined steps, stable test framework
 - Workflow buttons: 7-status ITIL schema fully mapped and accessible
-- 9 commits: Schema, steps, API, workflow UI, navigation fix
+- View_changes Background fixed: +1 scenario, converted 7 errors to failures
+- Two features at 100%: change_schema (4/4), create_change (4/4)
+- 13 commits total (8 from Story 1, 5 from Story 2)
 
 ## Current State Analysis
 
@@ -115,6 +117,9 @@ ______________________________________________________________________
 - ✅ Schema fields indexed for full-text search
 - ✅ Update Web UI workflow buttons for 7-status ITIL schema (all transitions mapped)
 - ✅ Fix navigation double-slash bug (CRITICAL - unlocked +4 scenarios!)
+- ✅ Fix status verification CSS selectors (use tr:has() selector)
+- ✅ Implement Web UI scheduling forms (scheduled_start/end Date fields)
+- ✅ Align workflow scenario with 7-status ITIL implementation
 
 **Remaining Features**:
 
@@ -127,12 +132,11 @@ ______________________________________________________________________
 
 **Remaining Tasks**:
 
-- [ ] Fix status verification CSS selectors (timeout on .status-value, .property-status)
-- [ ] Implement Web UI scheduling forms (scheduled_date input fields)
 - [ ] Implement Web UI risk assessment forms (risk textarea fields)
 - [ ] Fix CLI command syntax (roundup-admin set commands failing on multi-word values)
 - [ ] Implement workflow detectors (auto-transition logic)
 - [ ] Add workflow state validation
+- [ ] Implement implementation tracking UI forms
 
 **Commits**:
 
@@ -140,15 +144,33 @@ ______________________________________________________________________
 - `2d4da97` - Fix API authentication context
 - `7870b83` - Update workflow buttons for 7-status ITIL schema
 - `a56dd32` - Fix navigation double-slash bug (CRITICAL BLOCKER)
+- `6e5cd0e` - Fix status verification CSS selector + align workflow scenario
+- `2fd2b2c` - Add scheduling form fields to change template
+- `130b0a7` - Align workflow scenarios with 7-status ITIL implementation
+- `a965bc5` - Fix view_changes Background (server startup step missing)
 
-**Points Earned**: 5/13 (38%)
+**Points Earned**: 7/13 (54%)
 
-**Current Test Results**: 16/69 passing (23.2%), 15 failed, 38 errored
+**Current Test Results**: 22/69 passing (31.9%)
 
-- Progress: +6 scenarios from start (10→16, +60%!)
-- +49 passing steps (262→311)
-- Navigation fix unlocked +4 scenarios
-- Workflow buttons now fully accessible
+- Progress: +12 scenarios from start (10→22, +120%!)
+- Navigation fix unlocked +4 scenarios (CRITICAL BLOCKER RESOLVED)
+- Status verification now working reliably
+- Scheduling forms fully functional (+1 scenario)
+- Workflow scenarios aligned with implementation (+2 scenarios)
+- View_changes Background fix (+1 scenario, converted 7 errors to failures)
+- Workflow buttons now fully accessible (4/9 scenarios passing)
+
+**Feature Status**:
+
+- ✅ change_schema: 4/4 (100%)
+- ✅ create_change: 4/4 (100%)
+- change_workflow: 4/9 (44%)
+- change_risk: 4/9 (44%)
+- view_changes: 3/12 (25%)
+- change_scheduling: 2/9 (22%)
+- change_implementation: 1/13 (8%)
+- change_issue_links: 0/9 (0% - needs link detector)
 
 ______________________________________________________________________
 
