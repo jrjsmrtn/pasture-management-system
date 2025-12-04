@@ -8,7 +8,8 @@ Feature: View Change List
   So that I can track planned infrastructure changes
 
   Background:
-    Given I am logged in to the web UI
+    Given the Roundup tracker is running
+    And I am logged in to the web UI as "admin"
 
   @web-ui
   Scenario: View list of changes
