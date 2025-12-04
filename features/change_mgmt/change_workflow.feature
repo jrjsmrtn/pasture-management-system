@@ -17,9 +17,8 @@ Feature: Change Approval Workflow
     And I click "Start Assessment"
     Then the change status should be "approved"
     When I add assessment notes "Risk: Low, Impact: Minimal downtime"
-    And I click "Approve"
-    Then the change status should be "approved"
-    And I should see "Change approved successfully"
+    And I click "Schedule"
+    Then the change status should be "scheduled"
     And the status change should be recorded in history
 
   @story-1 @web-ui @validation

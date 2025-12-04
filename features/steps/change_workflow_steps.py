@@ -167,8 +167,10 @@ def step_patch_with_json(context, endpoint):
 def step_verify_change_status(context, status):
     """Verify the change has the expected status."""
     if hasattr(context, "page") and context.page:
-        # Web UI verification
-        status_text = context.page.locator(".status-value, .property-status").first.text_content()
+        # Web UI verification - find the status row and get the td value
+        # HTML structure: <tr><th>Status</th><td>status_value</td>...</tr>
+        status_row = context.page.locator('tr:has(th:text("Status"))')
+        status_text = status_row.locator("td").first.text_content()
         assert status.lower() in status_text.lower(), (
             f"Expected status '{status}', but got '{status_text}'"
         )
