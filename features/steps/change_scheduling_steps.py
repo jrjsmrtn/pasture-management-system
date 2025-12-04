@@ -46,16 +46,30 @@ def step_change_is_scheduled(context, start_time, end_time):
 @when("I fill in scheduling information:")
 def step_fill_in_scheduling(context):
     """Fill in scheduling fields from a table."""
+    # Collect values from table
+    date_value = None
+    start_time = None
+    end_time = None
+
     for row in context.table:
         field = row["Field"]
         value = row["Value"]
 
         if field == "Scheduled Date":
-            context.page.fill('input[name="scheduled_date"]', value)
+            date_value = value
         elif field == "Start Time":
-            context.page.fill('input[name="scheduled_start_time"]', value)
+            start_time = value
         elif field == "End Time":
-            context.page.fill('input[name="scheduled_end_time"]', value)
+            end_time = value
+
+    # Convert to Roundup Date format: YYYY-MM-DD.HH:MM:SS
+    if date_value and start_time:
+        scheduled_start = f"{date_value}.{start_time}:00"
+        context.page.fill('input[name="scheduled_start"]', scheduled_start)
+
+    if date_value and end_time:
+        scheduled_end = f"{date_value}.{end_time}:00"
+        context.page.fill('input[name="scheduled_end"]', scheduled_end)
 
 
 @when('I update the scheduled date to "{date}"')
@@ -82,10 +96,10 @@ def step_verify_change_has_scheduled_times(context):
 def step_verify_scheduled_start_visible(context, scheduled_start):
     """Verify scheduled start time is visible on the page."""
     page_content = context.page.content()
-    # Convert display format to what might be shown
-    display_time = scheduled_start.replace(" ", " ")
-    assert scheduled_start in page_content or display_time in page_content, (
-        f"Expected to see scheduled start '{scheduled_start}'"
+    # Convert "YYYY-MM-DD HH:MM" to Roundup format "YYYY-MM-DD.HH:MM:SS"
+    roundup_format = scheduled_start.replace(" ", ".") + ":00"
+    assert roundup_format in page_content, (
+        f"Expected to see scheduled start '{roundup_format}' (from '{scheduled_start}')"
     )
 
 
@@ -93,9 +107,10 @@ def step_verify_scheduled_start_visible(context, scheduled_start):
 def step_verify_scheduled_end_visible(context, scheduled_end):
     """Verify scheduled end time is visible on the page."""
     page_content = context.page.content()
-    display_time = scheduled_end.replace(" ", " ")
-    assert scheduled_end in page_content or display_time in page_content, (
-        f"Expected to see scheduled end '{scheduled_end}'"
+    # Convert "YYYY-MM-DD HH:MM" to Roundup format "YYYY-MM-DD.HH:MM:SS"
+    roundup_format = scheduled_end.replace(" ", ".") + ":00"
+    assert roundup_format in page_content, (
+        f"Expected to see scheduled end '{roundup_format}' (from '{scheduled_end}')"
     )
 
 
