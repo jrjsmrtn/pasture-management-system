@@ -97,6 +97,13 @@
 </tr>
 
 <tr>
+ <th i18n:translate="">Scheduled Start</th>
+ <td tal:content="structure context/scheduled_start/field">scheduled start</td>
+ <th i18n:translate="">Scheduled End</th>
+ <td tal:content="structure context/scheduled_end/field">scheduled end</td>
+</tr>
+
+<tr>
  <th i18n:translate="">Related Issues</th>
  <td colspan=3>
   <span tal:replace="structure python:context.related_issues.field(showid=1, size=30)" />
