@@ -29,32 +29,28 @@ Feature: Change Approval Workflow
     And I should only see "Start Assessment" button
 
   @story-1 @web-ui
-  Scenario: Reject change with reason
+  Scenario: Cancel approved change
     Given a change exists with title "Risky upgrade" and status "approved"
     When I view the change details
-    And I click "Reject"
-    And I enter rejection reason "Conflicts with security policy"
-    And I confirm rejection
+    And I click "Cancel"
     Then the change status should be "cancelled"
-    And the rejection reason should be recorded
-    And I should see "Change rejected: Conflicts with security policy"
+    And the status change should be recorded in history
 
   @story-1 @web-ui
-  Scenario: Complete change workflow from planning to completed
+  Scenario: Complete change workflow from planning to closed
     Given a change exists with title "Database backup schedule" and status "proposed"
     When I view the change details
-    And I click "Approve"
+    And I click "Start Assessment"
     Then the change status should be "approved"
     When I click "Schedule"
-    And I enter scheduled date "2025-12-15 02:00"
-    And I click "Save Schedule"
-    Then the change status should be "implementing"
+    Then the change status should be "scheduled"
     When I click "Start Implementation"
     Then the change status should be "implementing"
-    When I enter implementation notes "Backup schedule updated successfully"
-    And I click "Mark Complete"
-    Then the change status should be "completed"
-    And I should see "Change completed successfully"
+    When I click "Mark Complete"
+    Then the change status should be "implemented"
+    When I click "Close"
+    Then the change status should be "closed"
+    And the status change should be recorded in history
 
   @story-1 @cli
   Scenario: Update change status via CLI
