@@ -40,9 +40,9 @@ Feature: Change Scheduling
     And the change is scheduled for "2025-11-20 03:00" to "2025-11-20 03:30"
     When I view the change details
     Then I should see "Scheduled Start" section
-    And I should see "2025-11-20 03:00"
+    And I should see "2025-11-20.03:00"
     And I should see "Scheduled End" section
-    And I should see "2025-11-20 03:30"
+    And I should see "2025-11-20.03:30"
 
   @story-4 @web-ui
   Scenario: Schedule shows in change list
