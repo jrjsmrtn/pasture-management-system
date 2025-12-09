@@ -284,8 +284,31 @@ def step_should_not_see_text_cli(context, text):
 @when('I GET "{endpoint}"')
 def step_get_endpoint(context, endpoint):
     """GET data from an API endpoint."""
+    import re
+    from urllib.parse import parse_qs, urlencode, urlparse
+
     # Get base URL from context
     api_url = context.tracker_url.rstrip("/")
+
+    # Parse the endpoint for query parameters
+    parsed = urlparse(endpoint)
+    path = parsed.path
+    query_params = parsed.query
+
+    # Translate /api/changeN to /rest/data/change/N for Roundup REST API
+    # Pattern: /api/change1 -> /rest/data/change/1
+    api_pattern = re.match(r"/api/change(\d+)", path)
+    if api_pattern:
+        change_id = api_pattern.group(1)
+        path = f"/rest/data/change/{change_id}"
+    elif path in ("/api/change", "/api/changes"):
+        path = "/rest/data/change"
+
+    # Reconstruct endpoint with query params
+    endpoint = path
+    if query_params:
+        endpoint = f"{path}?{query_params}"
+
     full_url = f"{api_url}{endpoint}"
     auth = HTTPBasicAuth("admin", "admin")
 

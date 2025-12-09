@@ -232,11 +232,17 @@ def step_verify_scheduled_start_value(context, scheduled_start):
     try:
         response_data = context.api_response.json()
 
-        # Try different response structures
+        # Try different response structures (Roundup REST API uses data.attributes)
         if "scheduled_start" in response_data:
             actual_start = response_data["scheduled_start"]
-        elif "data" in response_data and "scheduled_start" in response_data["data"]:
-            actual_start = response_data["data"]["scheduled_start"]
+        elif "data" in response_data:
+            data = response_data["data"]
+            if "attributes" in data and "scheduled_start" in data["attributes"]:
+                actual_start = data["attributes"]["scheduled_start"]
+            elif "scheduled_start" in data:
+                actual_start = data["scheduled_start"]
+            else:
+                raise AssertionError("No scheduled_start field found in response")
         else:
             raise AssertionError("No scheduled_start field found in response")
 
@@ -253,11 +259,17 @@ def step_verify_scheduled_end_value(context, scheduled_end):
     try:
         response_data = context.api_response.json()
 
-        # Try different response structures
+        # Try different response structures (Roundup REST API uses data.attributes)
         if "scheduled_end" in response_data:
             actual_end = response_data["scheduled_end"]
-        elif "data" in response_data and "scheduled_end" in response_data["data"]:
-            actual_end = response_data["data"]["scheduled_end"]
+        elif "data" in response_data:
+            data = response_data["data"]
+            if "attributes" in data and "scheduled_end" in data["attributes"]:
+                actual_end = data["attributes"]["scheduled_end"]
+            elif "scheduled_end" in data:
+                actual_end = data["scheduled_end"]
+            else:
+                raise AssertionError("No scheduled_end field found in response")
         else:
             raise AssertionError("No scheduled_end field found in response")
 
