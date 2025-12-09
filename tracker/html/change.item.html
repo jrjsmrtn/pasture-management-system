@@ -104,6 +104,13 @@
 </tr>
 
 <tr>
+ <th i18n:translate="">Actual Start</th>
+ <td tal:content="structure context/actual_start/field">actual start</td>
+ <th i18n:translate="">Actual End</th>
+ <td tal:content="structure context/actual_end/field">actual end</td>
+</tr>
+
+<tr>
  <th i18n:translate="">Related Issues</th>
  <td colspan=3>
   <span tal:replace="structure python:context.related_issues.field(showid=1, size=30)" />

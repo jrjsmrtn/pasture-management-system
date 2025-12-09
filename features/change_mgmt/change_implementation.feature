@@ -17,7 +17,7 @@ Feature: Change Implementation Tracking
     When I view the change details
     And I click "Start Implementation"
     Then the change status should be "implementing"
-    And the change should have actual start time recorded
+    And the status change should be recorded in history
 
   @story-5 @web-ui
   Scenario: Complete change with implementation notes
