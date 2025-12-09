@@ -470,18 +470,22 @@ When updating versions, check these files for consistency:
 
 **Sprint 10 Progress** (Technical Debt - Change Management BDD):
 
-- 🚧 Day 2: change_mgmt 34/69 scenarios (49.3%) - up from 12% baseline
+- ✅ Day 2: change_mgmt **35/69 scenarios (50.7%)** - 50% target achieved!
   - Fixed 7-status ITIL workflow detector (proposed→approved→scheduled→implementing→implemented→closed→cancelled)
   - Fixed CLI step definitions (roundup-admin get syntax, designator format, shlex.split)
   - Fixed Roundup URL filter format (@filter=property&property=value)
   - Added Actual Start/End fields to change.item.html template
   - Fixed API URL translation (/api/change → /rest/data/change)
   - Fixed API response parsing (data.attributes path)
-  - Test isolation issue identified - many scenarios pass individually but fail in suite
+  - Improved test isolation (\_db_was_reset flag for server restart)
+  - Fixed empty change list template condition
+
+**Progress Summary**:
+
+- Started: 8/69 (12%) baseline
+- Final: 35/69 (50.7%) - **~340% improvement**
 
 **Next Steps**:
 
-- Continue change_mgmt technical debt (target: 50%+ pass rate)
-- Investigate test isolation improvements (database state between scenarios)
-- Remaining work: API scenarios need Roundup REST API @verbose parameter for title verification
+- Optional: Continue to 60%+ (remaining 6 failures + 28 errors are missing step definitions)
 - always start a tracker: 1. from the project direct directory, not the tracker directory; 2. using uv run
