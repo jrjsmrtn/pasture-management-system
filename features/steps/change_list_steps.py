@@ -114,50 +114,33 @@ def step_navigate_to_changes(context):
 @when('I filter by category "{category}"')
 def step_filter_by_category(context, category):
     """Filter change list by category."""
-    # In Roundup, filtering is typically done via URL parameters or form filters
-    # Look for a category filter dropdown/select
-    category_filter = context.page.locator('select[name="category"]')
-    if category_filter.count() > 0:
-        category_filter.select_option(label=category)
-    else:
-        # Use URL parameter filtering
-        category_id = CHANGECATEGORY_MAP.get(category.lower())
-        current_url = context.page.url
-        filter_url = f"{current_url}&category={category_id}"
-        context.page.goto(filter_url)
-
+    # Roundup filtering uses @filter=property&property=value format
+    category_id = CHANGECATEGORY_MAP.get(category.lower())
+    tracker_url = context.tracker_url.rstrip("/")
+    filter_url = f"{tracker_url}/change?@filter=category&category={category_id}"
+    context.page.goto(filter_url)
     context.page.wait_for_load_state("networkidle")
 
 
 @when('I filter by priority "{priority}"')
 def step_filter_by_priority(context, priority):
     """Filter change list by priority."""
-    priority_filter = context.page.locator('select[name="priority"]')
-    if priority_filter.count() > 0:
-        priority_filter.select_option(label=priority)
-    else:
-        # Use URL parameter filtering
-        priority_id = CHANGEPRIORITY_MAP.get(priority.lower())
-        current_url = context.page.url
-        filter_url = f"{current_url}&priority={priority_id}"
-        context.page.goto(filter_url)
-
+    # Roundup filtering uses @filter=property&property=value format
+    priority_id = CHANGEPRIORITY_MAP.get(priority.lower())
+    tracker_url = context.tracker_url.rstrip("/")
+    filter_url = f"{tracker_url}/change?@filter=priority&priority={priority_id}"
+    context.page.goto(filter_url)
     context.page.wait_for_load_state("networkidle")
 
 
 @when('I filter by status "{status}"')
 def step_filter_by_status(context, status):
     """Filter change list by status."""
-    status_filter = context.page.locator('select[name="status"]')
-    if status_filter.count() > 0:
-        status_filter.select_option(label=status)
-    else:
-        # Use URL parameter filtering
-        status_id = CHANGESTATUS_MAP.get(status.lower())
-        current_url = context.page.url
-        filter_url = f"{current_url}&status={status_id}"
-        context.page.goto(filter_url)
-
+    # Roundup filtering uses @filter=property&property=value format
+    status_id = CHANGESTATUS_MAP.get(status.lower())
+    tracker_url = context.tracker_url.rstrip("/")
+    filter_url = f"{tracker_url}/change?@filter=status&status={status_id}"
+    context.page.goto(filter_url)
     context.page.wait_for_load_state("networkidle")
 
 
