@@ -68,7 +68,7 @@ Feature: Change Risk Assessment
     Given a change exists with ID "1"
     And the change has impact "Database downtime 30 minutes"
     And the change has risk "Backup and rollback plan in place"
-    When I run "roundup-admin -i tracker get change1 impact risk"
+    When I run "roundup-admin -i tracker display change1"
     Then the command should succeed
     And the output should contain "Database downtime 30 minutes"
     And the output should contain "Backup and rollback plan in place"
