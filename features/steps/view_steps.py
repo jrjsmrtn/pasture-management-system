@@ -115,6 +115,11 @@ def step_create_single_issue(context, title, status=None):
     context.current_issue_status = status or "new"
     context.test_issue_title = title
 
+    # Also populate created_issues dict for step_add_related_issue compatibility
+    if not hasattr(context, "created_issues"):
+        context.created_issues = {}
+    context.created_issues[title] = issue_id
+
 
 @then("I should see {count:d} issues in the list")
 def step_verify_issue_count(context, count):

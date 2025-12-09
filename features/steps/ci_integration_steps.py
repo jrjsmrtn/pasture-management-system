@@ -37,6 +37,7 @@ def step_create_change(context, title):
         context.change_map = {}
     context.change_map[title] = change_id
     context.current_change_id = change_id
+    context.created_change_id = change_id  # Also set for step_view_change_details
 
 
 @given('{count:d} issues are linked to "{ci_name}"')
