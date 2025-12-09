@@ -150,15 +150,17 @@ def step_verify_change_has_scheduled_start(context, change_id):
 
     # Use actual ID if stored
     actual_id = getattr(context, "created_change_id", f"{change_id}")
+    # Ensure we have a full designator
+    designator = f"change{actual_id}" if not str(actual_id).startswith("change") else actual_id
 
-    # Get the scheduled_start field
+    # Correct syntax: roundup-admin get property designator
     cmd = [
         "roundup-admin",
         "-i",
         tracker_dir,
         "get",
-        f"change{actual_id}",
         "scheduled_start",
+        designator,
     ]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
@@ -176,15 +178,17 @@ def step_verify_change_has_scheduled_end(context, change_id):
 
     # Use actual ID if stored
     actual_id = getattr(context, "created_change_id", f"{change_id}")
+    # Ensure we have a full designator
+    designator = f"change{actual_id}" if not str(actual_id).startswith("change") else actual_id
 
-    # Get the scheduled_end field
+    # Correct syntax: roundup-admin get property designator
     cmd = [
         "roundup-admin",
         "-i",
         tracker_dir,
         "get",
-        f"change{actual_id}",
         "scheduled_end",
+        designator,
     ]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)

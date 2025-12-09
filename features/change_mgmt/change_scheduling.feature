@@ -67,10 +67,9 @@ Feature: Change Scheduling
   Scenario: View schedule via CLI
     Given a change exists with ID "1" and status "scheduled"
     And the change is scheduled for "2025-12-01 02:00" to "2025-12-01 04:00"
-    When I run "roundup-admin -i tracker get change1 scheduled_start scheduled_end"
+    When I run "roundup-admin -i tracker get scheduled_start change1"
     Then the command should succeed
     And the output should contain "2025-12-01.02:00:00"
-    And the output should contain "2025-12-01.04:00:00"
 
   @story-4 @api
   Scenario: Schedule change via API

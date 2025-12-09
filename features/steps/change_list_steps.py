@@ -391,6 +391,8 @@ def step_verify_last_change(context, title):
 @when('I run "{command}"')
 def step_run_cli_command(context, command):
     """Run a CLI command (roundup-client or roundup-admin)."""
+    import shlex
+
     tracker_dir = getattr(context, "tracker_dir", "tracker")
 
     # For roundup-client commands, we need to parse and execute
@@ -409,8 +411,8 @@ def step_run_cli_command(context, command):
 
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
     else:
-        # Generic command execution
-        result = subprocess.run(command.split(), capture_output=True, text=True, timeout=30)
+        # Generic command execution - use shlex.split() to handle quoted arguments
+        result = subprocess.run(shlex.split(command), capture_output=True, text=True, timeout=30)
 
     # Store result for later assertions
     context.cli_result = result

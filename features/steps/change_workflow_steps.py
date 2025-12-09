@@ -226,10 +226,13 @@ def step_verify_rejection_recorded(context):
 @then('change "{change_id}" should have status "{status}"')
 def step_verify_change_status_by_id(context, change_id, status):
     """Verify a specific change has expected status."""
-    # Use actual ID if different from expected
-    actual_id = getattr(context, "created_change_id", f"change{change_id}")
+    # Use actual ID if different from expected (create returns just the number)
+    actual_id = getattr(context, "created_change_id", change_id)
+    # Ensure we have a full designator (change1 not just 1)
+    designator = f"change{actual_id}" if not str(actual_id).startswith("change") else actual_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", actual_id, "status"]
+    # Correct syntax: roundup-admin get property designator
+    cmd = ["roundup-admin", "-i", "tracker", "get", "status", designator]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     status_id = result.stdout.strip()

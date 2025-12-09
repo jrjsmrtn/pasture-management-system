@@ -4,13 +4,15 @@
 """
 Change workflow detector for enforcing valid change status transitions.
 
-This detector implements ITIL-inspired change management workflow rules:
-- planning → approved
-- approved → implementing
-- implementing → completed
-- Any stage → cancelled (rejection/cancellation)
+This detector implements 7-status ITIL-inspired change management workflow rules:
+- proposed → approved (or cancelled)
+- approved → scheduled (or cancelled)
+- scheduled → implementing (or cancelled)
+- implementing → implemented (or cancelled)
+- implemented → closed (or cancelled)
+- closed/cancelled are terminal states
 
-Invalid transitions (e.g., planning → completed) are rejected.
+Invalid transitions (e.g., proposed → implemented) are rejected.
 """
 
 import logging
@@ -50,19 +52,25 @@ def check_change_status_transition(db, cl, nodeid, newvalues):
         return
 
     # Look up status IDs by name (robust approach - survives database reinitializations)
+    # Using 7-status ITIL schema: proposed, approved, scheduled, implementing,
+    # implemented, closed, cancelled
     status_class = db.getclass("changestatus")
-    planning_id = status_class.lookup("planning")
+    proposed_id = status_class.lookup("proposed")
     approved_id = status_class.lookup("approved")
+    scheduled_id = status_class.lookup("scheduled")
     implementing_id = status_class.lookup("implementing")
-    completed_id = status_class.lookup("completed")
+    implemented_id = status_class.lookup("implemented")
+    closed_id = status_class.lookup("closed")
     cancelled_id = status_class.lookup("cancelled")
 
     # Define valid transitions using looked-up IDs
     VALID_TRANSITIONS = {
-        planning_id: [approved_id, cancelled_id],  # planning → approved or cancelled
-        approved_id: [implementing_id, cancelled_id],  # approved → implementing or cancelled
-        implementing_id: [completed_id, cancelled_id],  # implementing → completed or cancelled
-        completed_id: [],  # completed is terminal (no transitions allowed)
+        proposed_id: [approved_id, cancelled_id],  # proposed → approved or cancelled
+        approved_id: [scheduled_id, cancelled_id],  # approved → scheduled or cancelled
+        scheduled_id: [implementing_id, cancelled_id],  # scheduled → implementing or cancelled
+        implementing_id: [implemented_id, cancelled_id],  # implementing → implemented or cancelled
+        implemented_id: [closed_id, cancelled_id],  # implemented → closed or cancelled
+        closed_id: [],  # closed is terminal (no transitions allowed)
         cancelled_id: [],  # cancelled is terminal (no transitions allowed)
     }
 

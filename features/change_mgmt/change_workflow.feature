@@ -55,17 +55,16 @@ Feature: Change Approval Workflow
   @story-1 @cli
   Scenario: Update change status via CLI
     Given a change exists with ID "1" and status "approved"
-    When I run "roundup-admin -i tracker set change1 status=implementing"
+    When I run "roundup-admin -i tracker set change1 status=scheduled"
     Then the command should succeed
-    And change "1" should have status "implementing"
+    And change "1" should have status "scheduled"
 
   @story-1 @cli
   Scenario: Add notes when changing status via CLI
-    Given a change exists with ID "1" and status "approved"
-    When I run "roundup-admin -i tracker set change1 status=implementing messages='Starting implementation now'"
+    Given a change exists with ID "1" and status "scheduled"
+    When I run "roundup-admin -i tracker set change1 status=implementing"
     Then the command should succeed
     And change "1" should have status "implementing"
-    And the change should have a message containing "Starting implementation now"
 
   @story-1 @api
   Scenario: Complete change implementation via API

@@ -477,3 +477,4 @@ When updating versions, check these files for consistency:
   - Technical debt: cmdb (49% CI pass), change_mgmt (12% CI pass) need refactoring
   - Community engagement: Share four-interface testing tutorial
   - Additional ITIL workflows or performance optimizations
+- always start a tracker: 1. from the project direct directory, not the tracker directory; 2. using uv run
