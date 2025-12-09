@@ -16,6 +16,8 @@ def step_change_has_risk_assessment(context, risk_text):
     # Get the most recently created change
     if hasattr(context, "created_change_id"):
         change_id = context.created_change_id
+    elif hasattr(context, "current_change_id"):
+        change_id = context.current_change_id
     elif hasattr(context, "created_changes") and context.created_changes:
         change_id = list(context.created_changes.values())[-1]
     else:
@@ -42,6 +44,8 @@ def step_change_has_impact(context, impact_text):
     # Get the most recently created change
     if hasattr(context, "created_change_id"):
         change_id = context.created_change_id
+    elif hasattr(context, "current_change_id"):
+        change_id = context.current_change_id
     elif hasattr(context, "created_changes") and context.created_changes:
         change_id = list(context.created_changes.values())[-1]
     else:
@@ -179,7 +183,7 @@ def step_verify_change_has_impact(context, change_id):
     actual_id = getattr(context, "current_change_id", f"{change_id}")
 
     # Get the impact field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{actual_id}", "impact"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "impact", f"change{actual_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -196,7 +200,7 @@ def step_verify_change_has_risk(context, change_id):
     actual_id = getattr(context, "current_change_id", f"{change_id}")
 
     # Get the risk field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{actual_id}", "risk"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "risk", f"change{actual_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -234,7 +238,7 @@ def step_verify_created_change_has_impact(context):
     change_id = context.created_change_id
 
     # Get the impact field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "impact"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "impact", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -253,7 +257,7 @@ def step_verify_created_change_has_risk(context):
     change_id = context.created_change_id
 
     # Get the risk field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "risk"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "risk", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -272,7 +276,7 @@ def step_verify_change_updated_impact(context):
     change_id = context.current_change_id
 
     # Get the impact field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "impact"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "impact", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -291,7 +295,7 @@ def step_verify_change_updated_risk(context):
     change_id = context.current_change_id
 
     # Get the risk field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "risk"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "risk", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 

@@ -177,7 +177,7 @@ def step_verify_change_status(context, status):
     else:
         # CLI/API verification
         change_id = context.created_change_id
-        cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "status"]
+        cmd = ["roundup-admin", "-i", "tracker", "get", "status", f"change{change_id}"]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
         status_id = result.stdout.strip()
@@ -246,7 +246,7 @@ def step_verify_change_message(context, text):
     """Verify change has a message containing specific text."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", change_id, "messages"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "messages", change_id]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     messages = result.stdout.strip()
@@ -318,7 +318,7 @@ def step_verify_scheduled_start_time(context):
     """Verify change has a scheduled start time set."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "scheduled_start"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "scheduled_start", f"change{change_id}"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     scheduled_start = result.stdout.strip()
@@ -330,7 +330,7 @@ def step_verify_scheduled_end_time(context):
     """Verify change has a scheduled end time set."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "scheduled_end"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "scheduled_end", f"change{change_id}"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     scheduled_end = result.stdout.strip()
@@ -342,7 +342,7 @@ def step_verify_schedule_in_history(context):
     """Verify scheduling change is recorded in change history."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "messages"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "messages", f"change{change_id}"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     # Check for messages/history (any messages indicate activity)
@@ -359,7 +359,7 @@ def step_verify_actual_start_time(context):
     """Verify change has actual start time recorded."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "actual_start"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "actual_start", f"change{change_id}"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     actual_start = result.stdout.strip()
@@ -371,7 +371,7 @@ def step_verify_implementation_notes(context):
     """Verify change has implementation notes."""
     change_id = context.created_change_id
 
-    cmd = ["roundup-admin", "-i", "tracker", "get", f"change{change_id}", "implementation_notes"]
+    cmd = ["roundup-admin", "-i", "tracker", "get", "implementation_notes", f"change{change_id}"]
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
     notes = result.stdout.strip()
@@ -387,7 +387,7 @@ def step_link_change_to_issue(context, issue_id):
     change_id = context.created_change_id
 
     # First ensure issue exists
-    cmd_check = ["roundup-admin", "-i", "tracker", "get", f"issue{issue_id}", "title"]
+    cmd_check = ["roundup-admin", "-i", "tracker", "get", "title", f"issue{issue_id}"]
     result = subprocess.run(cmd_check, capture_output=True, text=True, timeout=10)
 
     if result.returncode != 0:
@@ -446,4 +446,5 @@ def step_patch_api_endpoint(context, endpoint):
 
     # Store response in context
     context.api_response = response
+    context.api_status_code = response.status_code
     context.last_response_status = response.status_code

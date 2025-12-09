@@ -69,10 +69,16 @@ def step_change_is_linked_to_issue(context):
     if not hasattr(context, "current_change_id"):
         raise ValueError("No current change to link")
 
-    if not hasattr(context, "created_issues") or not context.created_issues:
+    # Get issue ID from various context attributes
+    if hasattr(context, "created_issue_id"):
+        issue_id = context.created_issue_id.replace("issue", "")
+    elif hasattr(context, "current_issue_id"):
+        issue_id = context.current_issue_id.replace("issue", "")
+    elif hasattr(context, "created_issues") and context.created_issues:
+        issue_id = list(context.created_issues.values())[0]
+    else:
         raise ValueError("No issues created to link to")
 
-    issue_id = list(context.created_issues.values())[0]
     change_id = context.current_change_id
 
     # Update the change to add the related_issues link
@@ -312,7 +318,7 @@ def step_verify_change_linked_to_issue(context):
         change_id = context.current_change_id
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -361,7 +367,7 @@ def step_verify_change_not_linked(context):
         change_id = context.current_change_id
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -382,7 +388,7 @@ def step_verify_related_issues_count(context, count):
         change_id = context.current_change_id
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -409,7 +415,7 @@ def step_verify_change_linked_to_specific_issue(context, change_id, issue_id):
     actual_issue_id = getattr(context, "current_issue_id", issue_id)
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{actual_change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{actual_change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -425,7 +431,7 @@ def step_verify_change_linked_to_count_issues(context, change_id, count):
     actual_change_id = getattr(context, "current_change_id", change_id)
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{actual_change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{actual_change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 
@@ -453,7 +459,7 @@ def step_verify_created_change_linked(context, issue_id):
     actual_issue_id = getattr(context, "current_issue_id", issue_id)
 
     # Get related_issues field
-    cmd = ["roundup-admin", "-i", tracker_dir, "get", f"change{change_id}", "related_issues"]
+    cmd = ["roundup-admin", "-i", tracker_dir, "get", "related_issues", f"change{change_id}"]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
 

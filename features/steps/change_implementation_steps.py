@@ -221,8 +221,8 @@ def step_verify_change_has_actual_start(context, change_id):
         "-i",
         tracker_dir,
         "get",
-        f"change{actual_id}",
         "actual_start",
+        f"change{actual_id}",
     ]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
@@ -247,8 +247,8 @@ def step_verify_change_has_implementation_notes(context, change_id):
         "-i",
         tracker_dir,
         "get",
-        f"change{actual_id}",
         "implementation_notes",
+        f"change{actual_id}",
     ]
 
     result = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=True)
