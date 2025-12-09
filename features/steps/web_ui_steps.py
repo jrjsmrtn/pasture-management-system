@@ -55,23 +55,32 @@ def step_tracker_running(context, url=None):
     import subprocess
     import time
 
+    import requests
+
     # Use provided URL or default from context (configured in environment.py)
     tracker_url = url if url else getattr(context, "tracker_url", DEFAULT_TRACKER_URL)
 
     # Store the URL in context
     context.tracker_url = tracker_url
 
-    # Start server if not running (needed for Web UI and API scenarios)
-    # Check if server is responding
-    import requests
+    # Check if this scenario needs a fresh server start
+    # The clean_database fixture reinitializes the DB, so we need to restart the server
+    # to ensure it loads the fresh database
+    needs_restart = getattr(context, "_db_was_reset", False)
 
+    # Check if server is responding
     try:
         response = requests.get(tracker_url, timeout=2)
         server_running = response.status_code == 200
     except requests.exceptions.RequestException:
         server_running = False
 
-    if not server_running:
+    # Restart server if DB was reset or server not running
+    if needs_restart or not server_running:
+        # Kill any existing server to ensure fresh start with new DB
+        subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
+        time.sleep(1)
+
         # Start the server
         tracker_dir = getattr(context, "tracker_dir", "tracker")
         subprocess.Popen(
@@ -81,6 +90,9 @@ def step_tracker_running(context, url=None):
         )
         # Wait for server to start
         time.sleep(3)
+
+        # Clear the flag after restart
+        context._db_was_reset = False
 
     # For Web UI scenarios, verify access via browser
     try:

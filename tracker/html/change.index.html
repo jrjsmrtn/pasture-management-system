@@ -29,7 +29,7 @@
  </div>
 
  <!-- Display empty message if no changes exist -->
- <p tal:condition="python:batch and batch.sequence_length == 0"
+ <p tal:condition="python:not batch or batch.sequence_length == 0"
     class="empty-list-message" i18n:translate="">
    No change requests found. Click "Create New Change" to create one.
  </p>

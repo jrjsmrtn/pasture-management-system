@@ -245,6 +245,7 @@ def clean_database(context):
     1. Stopping the Roundup server
     2. Deleting the database
     3. Reinitializing with consistent tooling (uv run)
+    4. Setting _db_was_reset flag to signal server restart needed
 
     NOTE: Does NOT start server - test steps are responsible for starting server
     after they populate test data. This avoids the Roundup caching issue where
@@ -286,6 +287,9 @@ def clean_database(context):
 
         if process.returncode != 0:
             raise RuntimeError(f"Database init failed: {stderr}")
+
+        # Signal that DB was reset - server needs restart to load fresh DB
+        context._db_was_reset = True
 
         # DON'T start server here - test steps will start it after populating data
 
