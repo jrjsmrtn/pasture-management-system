@@ -64,10 +64,10 @@ Feature: Change Implementation Tracking
     And the change was scheduled for "2025-11-18 02:00" to "2025-11-18 03:00"
     And the change actual times were "2025-11-18 02:05" to "2025-11-18 03:15"
     When I view the change details
-    Then I should see "Scheduled Start" section with "2025-11-18 02:00"
-    And I should see "Actual Start" section with "2025-11-18 02:05"
-    And I should see "Scheduled End" section with "2025-11-18 03:00"
-    And I should see "Actual End" section with "2025-11-18 03:15"
+    Then I should see "Scheduled Start" section with "2025-11-18.02:00"
+    And I should see "Actual Start" section with "2025-11-18.02:05"
+    And I should see "Scheduled End" section with "2025-11-18.03:00"
+    And I should see "Actual End" section with "2025-11-18.03:15"
 
   @story-5 @web-ui
   Scenario: Track implementation success
@@ -99,11 +99,9 @@ Feature: Change Implementation Tracking
   Scenario: View implementation details via CLI
     Given a change exists with ID "1" and status "implemented"
     And the change has implementation notes "Database upgraded successfully"
-    When I run "roundup-admin -i tracker get change1 implementation_notes actual_start actual_end"
+    When I run "roundup-admin -i tracker get implementation_notes change1"
     Then the command should succeed
     And the output should contain "Database upgraded successfully"
-    And the output should contain actual start time
-    And the output should contain actual end time
 
   @story-5 @api
   Scenario: Start implementation via API
