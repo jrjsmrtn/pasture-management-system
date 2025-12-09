@@ -468,13 +468,20 @@ When updating versions, check these files for consistency:
   - CI improvements - 4 commits fixing database state handling, tag skipping, visibility checks
   - Exceptional velocity - 21.5 points in 1 day
 
+**Sprint 10 Progress** (Technical Debt - Change Management BDD):
+
+- 🚧 Day 2: change_mgmt 34/69 scenarios (49.3%) - up from 12% baseline
+  - Fixed 7-status ITIL workflow detector (proposed→approved→scheduled→implementing→implemented→closed→cancelled)
+  - Fixed CLI step definitions (roundup-admin get syntax, designator format, shlex.split)
+  - Fixed Roundup URL filter format (@filter=property&property=value)
+  - Added Actual Start/End fields to change.item.html template
+  - Fixed API URL translation (/api/change → /rest/data/change)
+  - Fixed API response parsing (data.attributes path)
+  - Test isolation issue identified - many scenarios pass individually but fail in suite
+
 **Next Steps**:
 
-- ✅ Sprint 9 complete - v1.2.0 tagged, released, and CI-validated
-- ✅ CI compatibility fixes applied - email features 95-97% pass rate in CI
-- Optional: Sprint 10 planning
-  - Stretch goals from Sprint 9: Email-based change management, templates, threading
-  - Technical debt: cmdb (49% CI pass), change_mgmt (12% CI pass) need refactoring
-  - Community engagement: Share four-interface testing tutorial
-  - Additional ITIL workflows or performance optimizations
+- Continue change_mgmt technical debt (target: 50%+ pass rate)
+- Investigate test isolation improvements (database state between scenarios)
+- Remaining work: API scenarios need Roundup REST API @verbose parameter for title verification
 - always start a tracker: 1. from the project direct directory, not the tracker directory; 2. using uv run
