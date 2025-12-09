@@ -74,8 +74,20 @@ def step_fill_in_scheduling(context):
 
 @when('I update the scheduled date to "{date}"')
 def step_update_scheduled_date(context, date):
-    """Update the scheduled date field."""
-    context.page.fill('input[name="scheduled_date"]', date)
+    """Update the scheduled start date field, preserving the time."""
+    # Get current scheduled_start value to preserve the time part
+    scheduled_start_field = context.page.locator('input[name="scheduled_start"]')
+    current_value = scheduled_start_field.input_value()
+
+    # Extract time from current value (format: YYYY-MM-DD.HH:MM:SS)
+    if current_value and "." in current_value:
+        time_part = current_value.split(".")[1]  # e.g., "02:00:00"
+    else:
+        time_part = "00:00:00"  # Default time if not set
+
+    # Combine new date with existing time
+    new_value = f"{date}.{time_part}"
+    context.page.fill('input[name="scheduled_start"]', new_value)
 
 
 @then("the change should have scheduled times")
