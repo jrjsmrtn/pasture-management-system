@@ -49,6 +49,11 @@ def step_create_multiple_issues(context):
         issue_id = result.stdout.strip()
         created_issue_ids.append(issue_id)
 
+        # Also populate created_issues dict for step_add_related_issue compatibility
+        if not hasattr(context, "created_issues"):
+            context.created_issues = {}
+        context.created_issues[title] = issue_id
+
     # Store the created issue IDs for potential cleanup
     context.test_issue_ids = created_issue_ids
 
