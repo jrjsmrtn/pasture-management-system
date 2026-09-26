@@ -8,6 +8,7 @@ import subprocess
 from behave import given, then, when
 from playwright.sync_api import expect
 
+from features.environment import ensure_server, restart_server
 from features.steps.common import PRIORITY_MAP, STATUS_MAP
 
 
@@ -57,19 +58,11 @@ def step_create_multiple_issues(context):
     # Store the created issue IDs for potential cleanup
     context.test_issue_ids = created_issue_ids
 
-    # Fix Roundup caching issue: Stop and restart server to flush cache
-    # This ensures issues created via CLI are visible in web UI
-    subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
-    time.sleep(2)
-
-    # Restart server if this is a web-ui scenario
-    if hasattr(context, "page") and context.page is not None:
-        subprocess.Popen(
-            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        time.sleep(3)
+    # Flush the Roundup cache so issues created through the CLI are visible, by restarting the
+    # server -- UNCONDITIONALLY. This used to kill it always and restart it only when the
+    # scenario had a browser page, which left every following API or CLI scenario talking to a
+    # dead port; that was the largest single cause of this suite's failures.
+    restart_server(context, tracker_dir)
 
 
 @given('an issue exists with title "{title}"')
@@ -102,19 +95,11 @@ def step_create_single_issue(context, title, status=None):
     issue_id = result.stdout.strip()
     context.created_issue_id = f"issue{issue_id}"
 
-    # Fix Roundup caching issue: Stop and restart server to flush cache
-    # This ensures issues created via CLI are visible in web UI
-    subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
-    time.sleep(2)
-
-    # Restart server if this is a web-ui scenario
-    if hasattr(context, "page") and context.page is not None:
-        subprocess.Popen(
-            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        time.sleep(3)
+    # Flush the Roundup cache so issues created through the CLI are visible, by restarting the
+    # server -- UNCONDITIONALLY. This used to kill it always and restart it only when the
+    # scenario had a browser page, which left every following API or CLI scenario talking to a
+    # dead port; that was the largest single cause of this suite's failures.
+    restart_server(context, tracker_dir)
     context.current_issue_id = f"issue{issue_id}"
     context.current_issue_title = title
     context.current_issue_status = status or "new"

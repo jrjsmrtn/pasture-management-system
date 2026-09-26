@@ -8,6 +8,8 @@ import subprocess
 
 from behave import given, then, when
 
+from features.environment import ensure_server, restart_server
+
 
 @given("the following CIs exist:")
 def step_create_multiple_cis(context):
@@ -118,13 +120,9 @@ def step_create_multiple_cis(context):
     print(f"[DEBUG] Reindex stderr: {reindex_result.stderr}")
     assert reindex_result.returncode == 0, f"Failed to reindex CI class: {reindex_result.stderr}"
 
-    # CRITICAL: Restart server so it picks up the new CIs with updated indexes
-    subprocess.Popen(
-        ["uv", "run", "roundup-server", "-p", "9080", "pms=tracker"],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    time.sleep(3)  # Wait for server startup
+    # Restart so the server picks up the new CIs with updated indexes. This used to Popen a
+    # SECOND server without stopping the first, leaving two processes contending for port 9080.
+    assert restart_server(context), "tracker server did not become ready after reindex"
 
 
 @when('I search for "{search_term}"')

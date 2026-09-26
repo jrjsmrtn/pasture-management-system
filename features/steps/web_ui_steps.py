@@ -6,6 +6,7 @@
 from behave import given, then, when
 from playwright.sync_api import expect
 
+from features.environment import ensure_server, restart_server
 from tests.config.playwright_config import DEFAULT_TRACKER_URL
 
 
@@ -75,24 +76,13 @@ def step_tracker_running(context, url=None):
     except requests.exceptions.RequestException:
         server_running = False
 
-    # Restart server if DB was reset or server not running
-    if needs_restart or not server_running:
-        # Kill any existing server to ensure fresh start with new DB
-        subprocess.run(["pkill", "-f", "roundup-server"], capture_output=True, timeout=5)
-        time.sleep(1)
-
-        # Start the server
-        tracker_dir = getattr(context, "tracker_dir", "tracker")
-        subprocess.Popen(
-            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        # Wait for server to start
-        time.sleep(3)
-
-        # Clear the flag after restart
+    # Restart if the DB was reset, or start if nothing is answering. Both through the shared
+    # helpers, so the readiness wait is the same everywhere.
+    if needs_restart:
+        assert restart_server(context), "tracker server did not become ready"
         context._db_was_reset = False
+    elif not server_running:
+        assert ensure_server(context), "tracker server did not become ready"
 
     # For Web UI scenarios, verify access via browser
     try:

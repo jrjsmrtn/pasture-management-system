@@ -9,6 +9,7 @@ import requests
 from behave import given, then, when
 from requests.auth import HTTPBasicAuth
 
+from features.environment import ensure_server, restart_server
 from features.steps.common import PRIORITY_MAP
 
 
@@ -31,15 +32,9 @@ def step_api_accessible(context):
         server_running = False
 
     if not server_running:
-        # Start the server
-        tracker_dir = getattr(context, "tracker_dir", "tracker")
-        subprocess.Popen(
-            ["uv", "run", "roundup-server", "-p", "9080", f"pms={tracker_dir}"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        # Wait for server to start
-        time.sleep(3)
+        # Shared helper: starts the server and WAITS for it to answer, rather than sleeping a
+        # fixed three seconds -- too long when it is already up, too short on a loaded machine.
+        assert ensure_server(context), "tracker server did not become ready"
 
     # Verify API is accessible
     try:

@@ -3,6 +3,9 @@
 
 """Unit tests for change request mappings in step definitions."""
 
+import re
+from pathlib import Path
+
 import pytest
 
 from features.steps.change_list_steps import (
@@ -12,13 +15,38 @@ from features.steps.change_list_steps import (
 )
 
 
+# The tracker's seed data is the authority for these names and ids, so the expectations are READ
+# FROM IT rather than copied here. They were copied here once: this file asserted a five-status
+# schema ({planning, approved, implementing, completed, cancelled}) long after the tracker and the
+# step definitions had moved to seven ({proposed, approved, scheduled, implementing, implemented,
+# closed, cancelled}), and six of its cases had been failing for as long as it had existed --
+# which also meant CI's pytest step was red. A hand-copied list cannot notice the schema changing.
+INITIAL_DATA = Path(__file__).resolve().parent.parent / "tracker" / "initial_data.py"
+
+
+def seeded(class_name: str) -> dict[str, str]:
+    """{name: order} for one Roundup class, parsed from the tracker's initial_data.py."""
+    text = INITIAL_DATA.read_text(encoding="utf-8")
+    var = re.search(rf'^(\w+)\s*=\s*db\.getclass\("{class_name}"\)', text, re.M)
+    assert var, f'no db.getclass("{class_name}") in {INITIAL_DATA}'
+    found = {
+        m.group(1): m.group(2)
+        for m in re.finditer(
+            rf'^{var.group(1)}\.create\(name="([^"]+)",\s*order="([^"]+)"\)', text, re.M
+        )
+    }
+    # Non-empty, so a parse that silently matches nothing fails here instead of making every
+    # comparison below trivially true.
+    assert found, f"parsed no {class_name} entries from {INITIAL_DATA}"
+    return found
+
+
 class TestChangePriorityMapping:
     """Test CHANGEPRIORITY_MAP used in change request steps."""
 
-    def test_priority_map_contains_all_priorities(self):
-        """Verify CHANGEPRIORITY_MAP contains all expected priorities."""
-        expected_priorities = {"low", "medium", "high", "critical"}
-        assert set(CHANGEPRIORITY_MAP.keys()) == expected_priorities
+    def test_priority_map_matches_the_tracker(self):
+        """CHANGEPRIORITY_MAP must equal what the tracker seeds for changepriority."""
+        assert CHANGEPRIORITY_MAP == seeded("changepriority")
 
     def test_priority_map_ids_are_sequential(self):
         """Verify priority IDs are sequential starting from 1."""
@@ -42,10 +70,9 @@ class TestChangePriorityMapping:
 class TestChangeCategoryMapping:
     """Test CHANGECATEGORY_MAP used in change request steps."""
 
-    def test_category_map_contains_all_categories(self):
-        """Verify CHANGECATEGORY_MAP contains all expected categories."""
-        expected_categories = {"software", "hardware", "configuration", "network"}
-        assert set(CHANGECATEGORY_MAP.keys()) == expected_categories
+    def test_category_map_matches_the_tracker(self):
+        """CHANGECATEGORY_MAP must equal what the tracker seeds for changecategory."""
+        assert CHANGECATEGORY_MAP == seeded("changecategory")
 
     def test_category_map_ids_are_sequential(self):
         """Verify category IDs are sequential starting from 1."""
@@ -69,28 +96,18 @@ class TestChangeCategoryMapping:
 class TestChangeStatusMapping:
     """Test CHANGESTATUS_MAP used in change request steps."""
 
-    def test_status_map_contains_all_statuses(self):
-        """Verify CHANGESTATUS_MAP contains all expected statuses."""
-        expected_statuses = {"planning", "approved", "implementing", "completed", "cancelled"}
-        assert set(CHANGESTATUS_MAP.keys()) == expected_statuses
+    def test_status_map_matches_the_tracker(self):
+        """CHANGESTATUS_MAP must equal what the tracker seeds for changestatus."""
+        assert CHANGESTATUS_MAP == seeded("changestatus")
 
     def test_status_map_ids_are_sequential(self):
-        """Verify status IDs are sequential starting from 1."""
-        expected_ids = {"1", "2", "3", "4", "5"}
+        """IDs run 1..N for as many statuses as the tracker seeds."""
+        expected_ids = {str(n) for n in range(1, len(seeded("changestatus")) + 1)}
         assert set(CHANGESTATUS_MAP.values()) == expected_ids
 
-    @pytest.mark.parametrize(
-        "status_name,expected_id",
-        [
-            ("planning", "1"),
-            ("approved", "2"),
-            ("implementing", "3"),
-            ("completed", "4"),
-            ("cancelled", "5"),
-        ],
-    )
+    @pytest.mark.parametrize("status_name,expected_id", sorted(seeded("changestatus").items()))
     def test_status_mapping(self, status_name, expected_id):
-        """Test individual status name to ID mappings."""
+        """Each seeded status name maps to the id the tracker gives it."""
         assert CHANGESTATUS_MAP[status_name] == expected_id
 
 

@@ -30,6 +30,84 @@ from tests.utils.greenmail_client import GreenMailClient, GreenMailContainer
 
 # Screenshot directory
 SCREENSHOT_DIR = Path("screenshots")
+
+# --- Roundup server lifecycle -------------------------------------------------
+#
+# ONE owner, because five had it. The fixture below and four step modules each ran their own
+# `pkill -f roundup-server` + `Popen` + `time.sleep(3)`, and view_steps killed the server
+# UNCONDITIONALLY while restarting it only for scenarios that had a browser page. Every API or
+# CLI scenario that followed one of those met a dead server: on 2026-09-26 a run of
+# features/cmdb/ produced 15 `ERR_CONNECTION_REFUSED` and 6 `Max retries exceeded` errors from
+# exactly that, with cleanup enabled and disabled alike.
+#
+# These helpers also WAIT for readiness instead of sleeping three seconds and hoping. A fixed
+# sleep is the other half of the flakiness: it is too long when the server is up and too short
+# when the machine is loaded.
+
+SERVER_PORT = "9080"
+SERVER_READY_TIMEOUT = 30
+
+
+def _server_url(context=None):
+    return getattr(context, "tracker_url", None) or os.getenv("TRACKER_URL", DEFAULT_TRACKER_URL)
+
+
+def server_responding(context=None, timeout=2):
+    """True when the tracker answers 200. Import requests lazily, as the steps do."""
+    import requests
+
+    try:
+        return requests.get(_server_url(context), timeout=timeout).status_code == 200
+    except requests.exceptions.RequestException:
+        return False
+
+
+def stop_server():
+    """Stop the tracker server started for these tests.
+
+    Matched on the PORT as well as the command, so a roundup-server the developer is running
+    for something else survives a test run.
+    """
+    subprocess.run(
+        ["pkill", "-f", f"roundup-server -p {SERVER_PORT}"],
+        capture_output=True,
+        timeout=5,
+    )
+    for _ in range(20):
+        if not server_responding(timeout=1):
+            return
+        time.sleep(0.25)
+
+
+def start_server(context=None, tracker_dir=None):
+    """Start the server and WAIT until it answers, returning True when it does."""
+    tracker_dir = tracker_dir or getattr(context, "tracker_dir", "tracker")
+    subprocess.Popen(
+        ["uv", "run", "roundup-server", "-p", SERVER_PORT, f"pms={tracker_dir}"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    deadline = time.monotonic() + SERVER_READY_TIMEOUT
+    while time.monotonic() < deadline:
+        if server_responding(context, timeout=2):
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def restart_server(context=None, tracker_dir=None):
+    """Stop then start, for the Roundup cache flush the CLI-created-data steps need."""
+    stop_server()
+    return start_server(context, tracker_dir)
+
+
+def ensure_server(context=None, tracker_dir=None):
+    """Start the server only if it is not already answering."""
+    if server_responding(context):
+        return True
+    return start_server(context, tracker_dir)
+
+
 SCREENSHOT_DIR.mkdir(exist_ok=True)
 
 
@@ -255,19 +333,15 @@ def clean_database(context):
     cleanup_enabled = os.getenv("CLEANUP_TEST_DATA", "true").lower() == "true"
 
     if not cleanup_enabled:
-        # Skip cleanup if disabled, but still yield for fixture pattern
+        # No reset, but still guarantee a live server: with cleanup disabled the steps that
+        # restart it for a cache flush are the only thing that ever started it.
+        ensure_server(context, tracker_dir)
         yield context
         return
 
     try:
-        # Stop server before touching database
-        subprocess.run(
-            ["pkill", "-f", "roundup-server"],
-            capture_output=True,
-            timeout=5,
-        )
-        # Wait for server to fully stop
-        time.sleep(2)
+        # Stop the server before touching the database it has open.
+        stop_server()
 
         # Delete database files
         db_dir = Path(tracker_dir) / "db"
@@ -288,21 +362,23 @@ def clean_database(context):
         if process.returncode != 0:
             raise RuntimeError(f"Database init failed: {stderr}")
 
-        # Signal that DB was reset - server needs restart to load fresh DB
-        context._db_was_reset = True
-
-        # DON'T start server here - test steps will start it after populating data
+        # The server is started HERE, against the fresh database, and the scenario begins with
+        # it answering. It used to be left dead on the theory that "test steps are responsible
+        # for starting server after they populate test data" -- but only some steps did, so
+        # which scenarios passed depended on which step happened to come first.
+        #
+        # The Roundup cache problem that theory was about is real and is handled where it
+        # occurs: the steps that create data through the CLI call restart_server() afterwards.
+        context._db_was_reset = False
+        if not start_server(context, tracker_dir):
+            raise RuntimeError("tracker server did not become ready after database init")
 
         # Scenario runs here
         yield context
 
-        # Cleanup after scenario
-        # Stop server for clean state
-        subprocess.run(
-            ["pkill", "-f", "roundup-server"],
-            capture_output=True,
-            timeout=5,
-        )
+        # Leave nothing running between scenarios; the next scenario's fixture starts a fresh
+        # server against a fresh database.
+        stop_server()
 
     except Exception as e:
         # Log error but don't fail the test run
