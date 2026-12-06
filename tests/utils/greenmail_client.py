@@ -50,7 +50,7 @@ class GreenMailClient:
         to_addr: str,
         subject: str,
         body: str,
-        html: Optional[str] = None,
+        html: str | None = None,
     ) -> None:
         """
         Send an email via SMTP.
@@ -205,7 +205,7 @@ class GreenMailClient:
         mailbox: str = "INBOX",
         user: str = "test@localhost",
         password: str = "test",
-    ) -> Optional[EmailMessage]:
+    ) -> EmailMessage | None:
         """
         Wait for a message to arrive in the mailbox.
 
@@ -380,7 +380,7 @@ class GreenMailContainer:
                 # Give GreenMail a bit more time to fully initialize after socket is ready
                 time.sleep(2)
                 return True
-            except (socket.timeout, ConnectionRefusedError):
+            except (TimeoutError, ConnectionRefusedError):
                 time.sleep(1)
 
         return False

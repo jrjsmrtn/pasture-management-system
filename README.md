@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 # Pasture Management System (PMS)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![BDD Testing](https://img.shields.io/badge/BDD-Behave%20%2B%20Playwright-green.svg)](https://behave.readthedocs.io/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![SLSA 3](https://img.shields.io/badge/SLSA-3-green.svg)](https://slsa.dev/)
@@ -57,7 +57,7 @@ See [docs/README.md](docs/README.md) for complete documentation index.
 
 ## Technology Stack
 
-- **Python 3.9+**: Core development language
+- **Python 3.10+**: Core development language
 - **Roundup Issue Tracker Toolkit**: Customizable issue tracking foundation
 - **Behave**: Python BDD framework for Gherkin scenarios
 - **Playwright**: Modern browser automation for web UI testing

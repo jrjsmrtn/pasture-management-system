@@ -24,8 +24,8 @@ class UIPerformanceTest:
         """
         self.base_url = base_url
         self.results = {}
-        self.browser: Optional[Browser] = None
-        self.page: Optional[Page] = None
+        self.browser: Browser | None = None
+        self.page: Page | None = None
 
     def setup(self):
         """Set up Playwright browser and page."""
@@ -64,9 +64,7 @@ class UIPerformanceTest:
             print(f"⚠️  Login failed: {e}")
             return False
 
-    def measure_page_load(
-        self, name: str, path: str, wait_for_selector: Optional[str] = None
-    ) -> dict:
+    def measure_page_load(self, name: str, path: str, wait_for_selector: str | None = None) -> dict:
         """Measure page load time.
 
         Args:

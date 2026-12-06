@@ -37,7 +37,7 @@ SPDX-License-Identifier: MIT
 
 **Python**:
 
-- Python 3.9 or later
+- Python 3.10 or later
 - `pip` package manager
 - `venv` module (usually included with Python)
 
@@ -326,7 +326,7 @@ curl -s http://localhost:9080/pms/ | grep -q "Roundup" && echo "Server is runnin
 
 ```bash
 # Check Python version
-python3 --version  # Should be 3.9+
+python3 --version  # Should be 3.10+
 
 # Check Roundup
 uv run roundup-admin -h | head -1
@@ -369,19 +369,19 @@ pkill -f "roundup-server"
 **Symptom**:
 
 ```
-ERROR: This package requires Python 3.9 or later
+ERROR: This package requires Python 3.10 or later
 ```
 
 **Solution**:
 
-Install Python 3.9 or later:
+Install Python 3.10 or later:
 
 ```bash
 # macOS with Homebrew
-brew install python@3.9
+brew install python@3.10
 
 # Ubuntu/Debian
-sudo apt-get install python3.9
+sudo apt-get install python3.10
 
 # Check version
 python3 --version

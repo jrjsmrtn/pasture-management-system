@@ -12,6 +12,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Python 3.10 is now the minimum** (`requires-python`, ruff and mypy targets, CI matrix,
+  docs). Python 3.9 reached end of life in October 2025, and the fixed releases of the
+  vulnerable dependencies below no longer support it.
+
+### Fixed
+
+- The pre-push `validate-templates` hook no longer kills every `roundup-server` on the
+  machine: it runs its own server on a spare port (`VALIDATE_PORT`, default 9081) and stops
+  only that one. A template page now passes only on HTTP 200 with no templating error.
+
+### Security
+
+- Refreshed the dev and test dependencies pip-audit flagged (69 advisories in certifi,
+  filelock, idna, msgpack, pip, pygments, pytest, requests, urllib3, virtualenv). On
+  Python 3.10 only, `filelock` stays at 4.1.0, below the 4.3.0 fix, which needs 3.11; it is
+  a dev-only dependency, through pre-commit.
+
 ## [1.2.0] - 2025-11-21
 
 ### Sprint 9 Summary
