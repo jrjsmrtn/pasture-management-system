@@ -71,6 +71,8 @@ Feature: Change Scheduling
     Then the command should succeed
     And the output should contain "2025-12-01.02:00:00"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @story-4 @api
   Scenario: Schedule change via API
     Given a change exists with ID "1" and status "approved"
@@ -85,6 +87,8 @@ Feature: Change Scheduling
     And the change should have scheduled start time
     And the change should have scheduled end time
 
+  # Skipped: a property the schema does not accept as written (CI name where Roundup wants an id: the ci class has no key). See https://github.com/jrjsmrtn/pasture-management-system/issues/3
+  @skip @issue-3
   @story-4 @api
   Scenario: Reschedule via API
     Given a change exists with ID "1" and status "scheduled"

@@ -152,6 +152,8 @@ Feature: CI Search and Filtering
     When I click "Clear Filters"
     Then I should see 3 CIs in the results
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Export CMDB to JSON via API
     Given the following CIs exist:

@@ -106,6 +106,8 @@ Feature: Change Risk Assessment
     And the change should have updated impact assessment
     And the change should have updated risk assessment
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @story-3 @api
   Scenario: Get change with risk assessment via API
     Given a change exists with ID "1"

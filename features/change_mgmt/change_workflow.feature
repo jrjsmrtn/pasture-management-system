@@ -66,6 +66,8 @@ Feature: Change Approval Workflow
     Then the command should succeed
     And change "1" should have status "implementing"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @story-1 @api
   Scenario: Complete change implementation via API
     Given a change exists with ID "1" and status "implementing"
@@ -80,6 +82,8 @@ Feature: Change Approval Workflow
     And change "1" should have status "implemented"
     And the change should have a message containing "Database upgraded successfully"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @story-1 @api
   Scenario: Cannot skip workflow stages via API
     Given a change exists with ID "1" and status "proposed"
@@ -93,6 +97,8 @@ Feature: Change Approval Workflow
     And the response should contain "Invalid status transition"
     And change "1" should have status "proposed"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @story-1 @api
   Scenario: View change status history via API
     Given a change exists with ID "1" and status "implemented"

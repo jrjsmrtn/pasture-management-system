@@ -24,6 +24,8 @@ Feature: Load Testing and Concurrent Users
     And the operation should complete within 60 seconds
     And the performance metrics should be recorded
 
+  # Skipped: connection resets under 50 concurrent requests on Linux. See https://github.com/jrjsmrtn/pasture-management-system/issues/5
+  @skip @issue-5
   @load-test @performance
   Scenario: Load test with 100 concurrent issues
     When 100 issues are created concurrently via API

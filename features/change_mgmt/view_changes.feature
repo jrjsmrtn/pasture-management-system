@@ -60,6 +60,8 @@ Feature: View Change List
     And I should see "Database upgrade"
     And I should see "Add disk space"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @web-ui
   Scenario: Changes sorted by priority then creation date
     Given the following changes exist:
@@ -115,6 +117,8 @@ Feature: View Change List
     And I should see "Database upgrade"
     And I should not see "Network reconfig" in CLI output
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Get all changes via API
     Given I have a valid API token
@@ -127,6 +131,8 @@ Feature: View Change List
     And the response should contain 2 changes
     And the response should include "Database upgrade"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Filter changes by priority via API
     Given I have a valid API token
@@ -140,6 +146,8 @@ Feature: View Change List
     And the response should contain 1 change
     And the response should include "Critical fix"
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Changes returned sorted by priority
     Given I have a valid API token

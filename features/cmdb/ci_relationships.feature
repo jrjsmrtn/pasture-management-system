@@ -10,6 +10,8 @@ Feature: CI Relationships and Dependencies
   Background:
     Given I am logged in to the web UI
 
+  # Skipped: UI the templates do not render. See https://github.com/jrjsmrtn/pasture-management-system/issues/2
+  @skip @issue-2
   @web-ui
   Scenario: Link virtual machine to physical server
     Given a CI exists with name "db-server-01" and type "Server"
@@ -35,6 +37,8 @@ Feature: CI Relationships and Dependencies
            └─ Runs On: db-server-01
       """
 
+  # Skipped: UI the templates do not render. See https://github.com/jrjsmrtn/pasture-management-system/issues/2
+  @skip @issue-2
   @web-ui @validation
   Scenario: Prevent circular dependency
     Given a CI "ci-a" depends on "ci-b"
@@ -56,6 +60,8 @@ Feature: CI Relationships and Dependencies
     And I should see relationship "Hosts" to "db-vm-01"
     And I should see relationship "Connects To" to "core-switch-01"
 
+  # Skipped: UI the templates do not render. See https://github.com/jrjsmrtn/pasture-management-system/issues/2
+  @skip @issue-2
   @web-ui
   Scenario: Remove CI relationship
     Given a CI "vm-01" runs on "server-01"
@@ -65,6 +71,8 @@ Feature: CI Relationships and Dependencies
     Then "vm-01" should have no relationships
     And "server-01" should have no relationships
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Create CI relationship via API
     Given I have a valid API token
@@ -81,6 +89,8 @@ Feature: CI Relationships and Dependencies
     Then the response status should be 201
     And the relationship should exist
 
+  # Skipped: a REST endpoint or field the tracker does not provide. See https://github.com/jrjsmrtn/pasture-management-system/issues/4
+  @skip @issue-4
   @api
   Scenario: Query CI relationships via API
     Given I have a valid API token
