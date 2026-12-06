@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-07
+
+### Fixed
+
+- The release workflow archived its own output: `tar` read `dist/`, where the archive was
+  being written, and stopped with "file changed as we read it", so v1.3.0 was tagged but
+  never published. v1.3.1 carries the same changes as 1.3.0 with the archive step fixed.
+
 ## [1.3.0] - 2026-12-07
 
 ### Summary
