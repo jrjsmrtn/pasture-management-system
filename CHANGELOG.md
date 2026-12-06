@@ -12,6 +12,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-07
+
+### Summary
+
+Sprint 10 (change-management BDD technical debt, December 2025) and the CI recovery that
+followed it. CI had been red on every push to `main` since 2025-11-21; it is green again on
+Python 3.11–3.14, with the scenarios the tracker does not yet satisfy skipped and tracked in
+issues #2–#5 instead of failing.
+
+### Added
+
+- Change scheduling and implementation fields in the change schema, with form fields and
+  Actual Start/End on the change template (Sprint 10)
+- Seven-status ITIL change workflow (proposed → approved → scheduled → implementing →
+  implemented → closed, plus cancelled), enforced by the workflow detector (Sprint 10)
+- Step definitions for eight previously undefined change-management steps (Sprint 10)
+
 ### Changed
 
 - **Python 3.11 is now the minimum** (`requires-python`, ruff and mypy targets, docs), and
@@ -21,6 +38,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- BDD infrastructure: one owner for the tracker server's lifecycle, waiting for readiness,
+  instead of five modules each killing and restarting it
+- One `/api/...` → `/rest/data/...` translation for every API step, so a scenario no longer
+  passes or fails according to which step definition behave matched; plus the CSRF
+  `Origin` header, response storage and created-id parsing in the `I POST` step
+- Roundup URL filter format, date formats and `roundup-admin` syntax in change scenarios
+  (Sprint 10)
+- 33 scenarios the tracker does not satisfy are tagged `@skip @issue-N`, each pointing to
+  the issue that tracks it (#2 UI, #3 schema properties, #4 REST API, #5 load)
 - CI's BDD jobs failed before running a scenario: `ubuntu-latest` is now Ubuntu 26.04,
   where Playwright 1.56 refuses to install Chromium. Playwright is now 1.65.3; Ubuntu
   26.04 support arrived in 1.62.0.
