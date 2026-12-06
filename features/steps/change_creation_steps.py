@@ -10,6 +10,8 @@ import requests
 from behave import given, then, when
 from requests.auth import HTTPBasicAuth
 
+from features.steps.common import rest_path
+
 
 # Map priority/category names to IDs
 CHANGEPRIORITY_MAP = {
@@ -166,7 +168,7 @@ def step_post_to_endpoint_with_json(context, endpoint):
     """POST JSON data to an API endpoint."""
     # Get base URL from context
     api_url = context.tracker_url.rstrip("/")
-    full_url = f"{api_url}{endpoint}"
+    full_url = f"{api_url}{rest_path(endpoint)}"
     auth = HTTPBasicAuth("admin", "admin")
 
     payload = json.loads(context.text)

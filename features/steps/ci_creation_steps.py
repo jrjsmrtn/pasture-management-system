@@ -10,6 +10,7 @@ import requests
 from behave import given, then, when
 from requests.auth import HTTPBasicAuth
 
+from features.steps.common import rest_path
 from features.steps.web_ui_steps import check_for_templating_error
 
 
@@ -177,11 +178,7 @@ def step_post_json_to_endpoint(context, endpoint):
 
     # Make the request
     base_url = context.tracker_url
-    # Convert endpoint from /api/cmdb/ci to /rest/data/ci
-    if endpoint.startswith("/api/cmdb/"):
-        endpoint = endpoint.replace("/api/cmdb/", "/rest/data/")
-    elif endpoint.startswith("/api/"):
-        endpoint = endpoint.replace("/api/", "/rest/data/")
+    endpoint = rest_path(endpoint)
 
     url = f"{base_url}{endpoint}"
 

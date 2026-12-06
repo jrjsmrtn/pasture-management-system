@@ -7,13 +7,15 @@ import requests
 from behave import then, when
 from requests.auth import HTTPBasicAuth
 
+from features.steps.common import rest_path
+
 
 @when('I GET "{endpoint}" via API')
 def step_get_via_api(context, endpoint):
     """Send a GET request to the API."""
     # Get base URL from context
     api_url = context.tracker_url.rstrip("/")
-    full_url = f"{api_url}{endpoint}"
+    full_url = f"{api_url}{rest_path(endpoint)}"
     auth = HTTPBasicAuth("admin", "admin")
 
     response = requests.get(full_url, auth=auth, timeout=30)

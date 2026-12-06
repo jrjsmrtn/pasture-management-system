@@ -12,7 +12,7 @@ from behave import given, then, when
 from playwright.sync_api import expect
 from requests.auth import HTTPBasicAuth
 
-from features.steps.common import CHANGESTATUS_MAP
+from features.steps.common import CHANGESTATUS_MAP, rest_path
 
 
 # Map priority/category names to IDs (must match schema)
@@ -295,14 +295,7 @@ def step_get_endpoint(context, endpoint):
     path = parsed.path
     query_params = parsed.query
 
-    # Translate /api/changeN to /rest/data/change/N for Roundup REST API
-    # Pattern: /api/change1 -> /rest/data/change/1
-    api_pattern = re.match(r"/api/change(\d+)", path)
-    if api_pattern:
-        change_id = api_pattern.group(1)
-        path = f"/rest/data/change/{change_id}"
-    elif path in ("/api/change", "/api/changes"):
-        path = "/rest/data/change"
+    path = rest_path(path)
 
     # Reconstruct endpoint with query params
     endpoint = path

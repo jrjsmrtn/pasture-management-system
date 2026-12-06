@@ -5,10 +5,13 @@
 
 import json
 import subprocess
+from urllib.parse import urlparse
 
 import requests
 from behave import given, then, use_step_matcher, when
 from requests.auth import HTTPBasicAuth
+
+from features.steps.common import rest_path
 
 
 # Note: Step definitions for 'an issue exists with title "{title}"' and
@@ -272,27 +275,33 @@ def step_post_with_json(context, endpoint):
     """Send a POST request with JSON body."""
     payload = json.loads(context.text)
 
-    url = f"{context.tracker_url}{endpoint}"
+    url = f"{context.tracker_url.rstrip('/')}{rest_path(endpoint)}"
 
     headers = {
         "Content-Type": "application/json",
         "Authorization": "Basic YWRtaW46YWRtaW4=",  # admin:admin
         "X-Requested-With": "XMLHttpRequest",
-        "Origin": context.tracker_url,
-        "Referer": f"{context.tracker_url}/",
+        # Roundup's CSRF check compares Origin with the tracker's scheme://host:port; a
+        # value carrying the tracker's /pms/ path is refused with "Client is not allowed".
+        "Origin": f"{urlparse(context.tracker_url).scheme}://{urlparse(context.tracker_url).netloc}",
+        "Referer": context.tracker_url,
     }
 
     response = requests.post(url, json=payload, headers=headers, timeout=10)
 
     context.api_response = response
     context.api_status_code = response.status_code
+    context.api_response_data = (
+        response.json() if response.status_code in (200, 201) else response.text
+    )
 
     # Store created change ID if successful
     if response.status_code == 201:
         try:
-            response_data = response.json()
-            if "id" in response_data:
-                context.created_change_id = response_data["id"]
+            # Roundup's REST API answers {"data": {"id": "3", "link": ...}}
+            created = response.json().get("data", {})
+            if "id" in created:
+                context.created_change_id = created["id"]
         except json.JSONDecodeError:
             pass
 
