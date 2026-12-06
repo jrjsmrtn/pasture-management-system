@@ -3,7 +3,7 @@
 ## Supported Versions
 
 | Version | Supported |
-|---------|-----------|
+| ------- | --------- |
 | 1.2.x   | Yes       |
 | < 1.2   | No        |
 
@@ -33,10 +33,10 @@ Send details to <jrjsmrtn@gmail.com> with:
 This project is maintained by a single person. Please allow reasonable time
 for a response:
 
-| Action | Target |
-|--------|--------|
-| Acknowledgment | 7 days |
-| Initial assessment | 14 days |
+| Action                        | Target                                |
+| ----------------------------- | ------------------------------------- |
+| Acknowledgment                | 7 days                                |
+| Initial assessment            | 14 days                               |
 | Fix (confirmed vulnerability) | Best effort, typically within 30 days |
 
 If you have not received a response within 14 days, feel free to follow up.
