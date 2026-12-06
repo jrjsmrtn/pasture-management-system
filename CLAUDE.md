@@ -59,7 +59,7 @@ Following [Diátaxis](https://diataxis.fr/):
 
 **Core Platform**:
 
-- Python 3.10+
+- Python 3.11+
 - Roundup Issue Tracker Toolkit 2.5.0+
   - See [Roundup Development Best Practices](docs/reference/roundup-development-practices.md) for comprehensive development guidance
   - Official documentation: https://www.roundup-tracker.org/docs.html

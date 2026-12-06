@@ -14,9 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Python 3.10 is now the minimum** (`requires-python`, ruff and mypy targets, CI matrix,
-  docs). Python 3.9 reached end of life in October 2025, and the fixed releases of the
-  vulnerable dependencies below no longer support it.
+- **Python 3.11 is now the minimum** (`requires-python`, ruff and mypy targets, docs), and
+  CI tests 3.11–3.14 instead of 3.9–3.11. Python 3.9 and 3.10 are past end of life
+  (October 2025 and October 2026), and the fixed releases of the vulnerable dependencies
+  below need 3.11.
 
 ### Fixed
 
@@ -27,9 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Refreshed the dev and test dependencies pip-audit flagged (69 advisories in certifi,
-  filelock, idna, msgpack, pip, pygments, pytest, requests, urllib3, virtualenv). On
-  Python 3.10 only, `filelock` stays at 4.1.0, below the 4.3.0 fix, which needs 3.11; it is
-  a dev-only dependency, through pre-commit.
+  filelock, idna, msgpack, pip, pygments, pytest, requests, urllib3, virtualenv).
 
 ## [1.2.0] - 2025-11-21
 
