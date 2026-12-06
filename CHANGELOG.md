@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- CI's BDD jobs failed before running a scenario: `ubuntu-latest` is now Ubuntu 26.04,
+  where Playwright 1.56 refuses to install Chromium. Playwright is now 1.65.3; Ubuntu
+  26.04 support arrived in 1.62.0.
 - The pre-push `validate-templates` hook no longer kills every `roundup-server` on the
   machine: it runs its own server on a spare port (`VALIDATE_PORT`, default 9081) and stops
   only that one. A template page now passes only on HTTP 200 with no templating error.
